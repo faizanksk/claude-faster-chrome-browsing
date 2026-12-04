@@ -1,0 +1,11 @@
+{
+  "name": "fast-chrome",
+  "displayName": "Fast Chrome",
+  "version": "1.0.0",
+  "description": "Makes Claude in Chrome browser work fast, cheap and safe: cheapest route first, page text over screenshots, batched steps, hidden JSON data feeds, Google Sheets and Docs without downloads, and 15 tested JavaScript snippets.",
+  "author": { "name": "faizanksk" },
+  "homepage": "https://github.com/faizanksk/claude-faster-chrome-browsing",
+  "repository": "https://github.com/faizanksk/claude-faster-chrome-browsing",
+  "license": "MIT",
+  "keywords": ["claude-in-chrome", "browser-automation", "chrome", "web-scraping", "token-efficiency", "google-sheets", "agent-skills"]
+}
