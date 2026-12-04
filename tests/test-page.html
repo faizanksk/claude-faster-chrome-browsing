@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><title>Fast Chrome test page</title></head>
+<body>
+<main>
+  <h1>Orders dashboard</h1>
+  <p>Intro text for the main content area.</p>
+  <table id="t"><tr><th>Order</th><th>Status</th><th>Note</th></tr>
+    <tr><td>1001</td><td>Paid</td><td>Gift, wrap "red"</td></tr>
+    <tr><td>1002</td><td>Pending</td><td>Call, then ship</td></tr></table>
+  <a href="/docs/a">Docs A</a> <a href="/docs/b">Docs B</a> <a href="/docs/a">Docs A again</a>
+  <input id="name"><span id="echo"></span>
+  <button onclick="if(confirm('Delete everything?')){document.body.dataset.deleted='yes'}">Delete</button>
+  <button id="more">Load more</button>
+  <div id="list" style="height:200px;overflow:auto"><div id="inner"></div></div>
+  <div id="host"></div>
+  <iframe id="fr" srcdoc="<p>Inside the frame</p>"></iframe>
+</main>
+<script>
+  setTimeout(() => { const d = document.createElement('div'); d.id = 'late'; d.textContent = 'Loaded late'; document.querySelector('main').appendChild(d); }, 1200);
+  fetch('/api/items?page=1').then(r => r.json());
+  document.getElementById('name').addEventListener('input', e => document.getElementById('echo').textContent = e.target.value);
+  document.getElementById('more').addEventListener('click', () => document.body.dataset.more = 'yes');
+  // virtual list: only rows near the viewport exist in the DOM
+  const L = document.getElementById('list'), inner = document.getElementById('inner'); inner.style.height = (500 * 20) + 'px'; inner.style.position = 'relative';
+  const draw = () => { inner.innerHTML = ''; const s = Math.floor(L.scrollTop / 20); for (let i = s; i < Math.min(500, s + 12); i++) { const r = document.createElement('div'); r.className = 'row'; r.dataset.id = i; r.textContent = 'Row ' + i; r.style.cssText = 'position:absolute;top:' + (i * 20) + 'px;height:20px'; inner.appendChild(r); } };
+  L.addEventListener('scroll', draw); draw();
+  const sh = document.getElementById('host').attachShadow({ mode: 'open' }); sh.innerHTML = '<button>Shadow button</button>';
+</script>
+</body></html>
