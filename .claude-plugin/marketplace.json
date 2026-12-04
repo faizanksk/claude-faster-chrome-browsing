@@ -1,0 +1,12 @@
+{
+  "name": "faizanksk-skills",
+  "description": "Skills by faizanksk",
+  "owner": { "name": "faizanksk" },
+  "plugins": [
+    {
+      "name": "fast-chrome",
+      "source": "./",
+      "description": "Make Claude in Chrome fast, cheap and safe: fewer calls, page text over screenshots, data feeds, tested snippets."
+    }
+  ]
+}
